@@ -70,7 +70,7 @@ export function isValidLazadaUrl(raw: string): boolean {
   }
 }
 
-function buildHelpMessage(): string {
+export function buildHelpMessage(): string {
   return [
     "🤖 <b>Hướng dẫn sử dụng Lazada Price Tracker Bot:</b>",
     "",
@@ -79,6 +79,7 @@ function buildHelpMessage(): string {
     "  Hỗ trợ giá: <code>500000</code>, <code>500.000</code>, <code>500k</code>, <code>1.5tr</code>",
     "• <code>/list</code> — Xem danh sách sản phẩm đang theo dõi",
     "• <code>/remove &lt;số_thứ_tự&gt;</code> — Xóa sản phẩm theo STT trong /list",
+    "• <code>/check</code> — Kiểm tra giá ngay lập tức",
     "• <code>/help</code> — Xem hướng dẫn này",
   ].join("\n");
 }

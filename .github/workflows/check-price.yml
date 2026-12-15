@@ -1,8 +1,8 @@
 name: Check Lazada Prices
 
+# Bot hiện chạy nền trực tiếp trên máy Linux (long-polling) nên tắt lịch cron
+# để tránh xung đột Telegram getUpdates (409 Conflict). Chỉ giữ chạy tay khi cần.
 on:
-  schedule:
-    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:

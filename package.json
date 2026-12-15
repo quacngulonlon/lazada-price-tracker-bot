@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Telegram bot tracking Lazada product prices via Playwright and GitHub Actions",
   "scripts": {
+    "start": "tsx src/daemon.ts",
     "check": "tsx src/index.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"

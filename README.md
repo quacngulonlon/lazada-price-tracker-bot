@@ -47,7 +47,29 @@ Bot theo dõi giá sản phẩm Lazada bằng **Node.js / TypeScript + Playwrigh
 
 ---
 
-## Chạy thử trên máy cá nhân (Local)
+## Chạy nền trên máy Linux (`systemd --user`)
+
+Bot hỗ trợ chạy liên tục bằng `npm start` (`src/daemon.ts`) để phản hồi ngay lập tức các lệnh `/add`, `/list`, `/remove`, `/check`, `/help` và tự động kiểm tra giá định kỳ mỗi `15` phút (tùy chỉnh qua `CHECK_INTERVAL_MINUTES` trong `.env`).
+
+Các lệnh quản lý dịch vụ `lazada-price-bot.service`:
+```bash
+# Xem trạng thái bot
+systemctl --user status lazada-price-bot.service --no-pager
+
+# Xem log realtime
+journalctl --user -u lazada-price-bot.service -f
+
+# Khởi động lại bot (ví dụ sau khi sửa code hoặc .env)
+systemctl --user restart lazada-price-bot.service
+
+# Tắt / bật bot
+systemctl --user stop lazada-price-bot.service
+systemctl --user start lazada-price-bot.service
+```
+
+---
+
+## Chạy thử thủ công & Kiểm thử
 
 1. Cài đặt dependencies & trình duyệt Chromium cho Playwright:
    ```bash
@@ -58,11 +80,15 @@ Bot theo dõi giá sản phẩm Lazada bằng **Node.js / TypeScript + Playwrigh
    ```bash
    cp .env.example .env
    ```
-3. Chạy kiểm tra một lượt:
+3. Chạy daemon trực tiếp (phản hồi lệnh realtime + check định kỳ):
+   ```bash
+   npm start
+   ```
+4. Hoặc chạy kiểm tra một lượt duy nhất:
    ```bash
    npm run check
    ```
-4. Chạy kiểm tra TypeScript & unit test:
+5. Chạy kiểm tra TypeScript & unit test:
    ```bash
    npm run typecheck
    npm test

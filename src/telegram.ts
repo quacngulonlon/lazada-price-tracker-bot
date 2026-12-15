@@ -1,4 +1,5 @@
-import { Api } from "grammy";
+import https from "node:https";
+import { Api, type ApiClientOptions } from "grammy";
 import type { Update } from "grammy/types";
 
 export interface FetchUpdatesResult {
@@ -6,11 +7,24 @@ export interface FetchUpdatesResult {
   nextLastUpdateId: number;
 }
 
+/**
+ * Forces IPv4 connections to api.telegram.org so hosts with broken IPv6 routing
+ * do not hang with ETIMEDOUT.
+ */
+export function createTelegramFetchConfig(): ApiClientOptions["baseFetchConfig"] {
+  const agent = new https.Agent({ family: 4, keepAlive: true });
+  return {
+    agent,
+  } as unknown as ApiClientOptions["baseFetchConfig"];
+}
+
 export class TelegramClient {
   private readonly api: Api;
 
   constructor(token: string) {
-    this.api = new Api(token);
+    this.api = new Api(token, {
+      baseFetchConfig: createTelegramFetchConfig(),
+    });
   }
 
   /**
